@@ -5,6 +5,8 @@ Ported from markdown_it.rules_inline.strikethrough.
 Extracted from ``funnel`` at
     https://github.com/hasgeek/funnel/blob/main/funnel/utils/markdown/mdit_plugins/mark_tag.py
     under the AGPL-3.0 license
+
+Copyright (c) 2026 William Minchin
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ from markdown_it.rules_inline.state_inline import Delimiter
 from markdown_it.token import Token
 from markdown_it.utils import EnvType, OptionsDict
 
-__all__ = ['mark_plugin']
+__all__ = ['marked_plugin']
 
 EQUALS_CHAR = '='
 
@@ -157,7 +159,7 @@ def mark_close(
     return '</mark>'
 
 
-def mark_plugin(md: MarkdownIt) -> None:
+def marked_plugin(md: MarkdownIt) -> None:
     """Render ``==text==`` markup with a HTML ``<mark>`` tag."""
     md.inline.ruler.before('strikethrough', 'mark', tokenize)
 
